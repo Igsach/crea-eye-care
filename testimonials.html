@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Testimonials | Crea Eye Care (Demo)</title>
+  <meta name="description" content="Demonstration patient experiences at Crea Eye Care." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Patient Testimonials</span></div>
+        <span class="eyebrow demo">Fictional Demonstration Experiences</span>
+        <h1>Patient Testimonials (Demo)</h1>
+        <p>Illustrative patient experiences reflecting our UX focus on clear communication, gentle exams, and unhurried eye care.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" id="allTestimonials"></div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("allTestimonials").innerHTML = window.CREA_EYE_DATA.testimonials.map(t => `
+        <div class="card">
+          <span class="eyebrow teal" style="font-size:0.72rem;">${t.service}</span>
+          <p style="font-style:italic; color:var(--text); margin:10px 0 16px;">"${t.text}"</p>
+          <strong style="display:block; color:var(--navy);">${t.name}</strong>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

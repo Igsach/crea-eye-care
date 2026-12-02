@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Examination Services | Crea Eye Care (Demo)</title>
+  <meta name="description" content="Diagnostic eye examination services at Crea Eye Care (Demo)." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Eye Examination Services</span></div>
+        <h1>Eye Examination Services</h1>
+        <p>Structured vision and ocular health evaluations for adults, seniors, diabetic patients, and school-age children.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3" id="examsGrid"></div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Not Sure Which Eye Exam You Need?</h2>
+            <p>Start with a General Eye Checkup or a dilated Comprehensive Eye Examination and our specialist will guide you.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="treatments/comprehensive-eye-examination.html" class="btn btn-white">Comprehensive Exam Details</a>
+            <a href="appointments.html" class="btn btn-navy">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("examsGrid").innerHTML = window.CREA_EYE_DATA.examinations.map((e, i) => `
+        <div class="card">
+          <div class="icon-box ${i % 2 ? 'teal' : ''}">👁️</div>
+          <h3>${e.name}</h3>
+          <p>${e.desc}</p>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

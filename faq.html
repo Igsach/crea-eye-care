@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Crea Eye Care (Demo)</title>
+  <meta name="description" content="Frequently asked questions about eye exams, dilation, LASIK prep, and Crea Eye Care (Demo)." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>FAQ</span></div>
+        <h1>Frequently Asked Questions</h1>
+        <p>Answers to common questions about eye consultations, dilation drops, LASIK preparation, and this demonstration website.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:880px;">
+        <div class="toolbar">
+          <input type="search" id="faqSearch" class="form-control" style="width:100%;" placeholder="Search FAQs (e.g., dilation, contact lenses, children, demo)..." />
+        </div>
+        <div class="accordion" id="allFaqAccordion"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_EYE_DATA;
+      const mount = document.getElementById("allFaqAccordion");
+      const input = document.getElementById("faqSearch");
+
+      const combined = [
+        ...D.faqs,
+        ...D.treatments.flatMap(t => t.faqs)
+      ];
+
+      function render(q = "") {
+        const list = combined.filter(f => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q));
+        mount.innerHTML = list.map(f => `
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger"><span>${f.q}</span><span class="accordion-icon">+</span></button>
+            <div class="accordion-panel"><div class="accordion-body">${f.a}</div></div>
+          </div>
+        `).join("");
+        window.bindAccordions(mount);
+      }
+
+      input.addEventListener("input", () => render(input.value.trim().toLowerCase()));
+      render();
+    });
+  </script>
+</body>
+</html>

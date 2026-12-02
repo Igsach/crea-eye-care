@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Specialists | Crea Eye Care (Demo)</title>
+  <meta name="description" content="Search fictional demonstration ophthalmologists and preview consultation availability at Crea Eye Care." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Eye Specialists</span></div>
+        <span class="eyebrow demo">Fictional Demonstration Profiles</span>
+        <h1>Eye Specialists Directory & Availability Demo</h1>
+        <p>Search ophthalmologists by name or sub-speciality and preview interactive demonstration availability slots.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <input type="search" id="specSearch" class="form-control" style="flex:1; min-width:240px;" placeholder="Search specialist by name or speciality (e.g., Retina, Cataract, LASIK)..." />
+          <select id="specCat" class="form-control" style="min-width:210px;">
+            <option value="all">All Sub-Specialities</option>
+            <option value="cataract">Cataract & Anterior Segment</option>
+            <option value="cornea-lasik">Cornea & LASIK Consultation</option>
+            <option value="retina">Retina Care</option>
+            <option value="glaucoma">Glaucoma Services</option>
+            <option value="paediatric">Paediatric Eye Care</option>
+            <option value="general">Comprehensive Vision Care</option>
+          </select>
+        </div>
+
+        <div class="grid-2" id="specialistsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_EYE_DATA;
+      const grid = document.getElementById("specialistsGrid");
+      const search = document.getElementById("specSearch");
+      const catSel = document.getElementById("specCat");
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const cat = catSel.value;
+        const list = D.specialists.filter(s => {
+          const okCat = cat === "all" || s.category === cat;
+          const okQ = !q || s.name.toLowerCase().includes(q) || s.specialization.toLowerCase().includes(q) || s.bio.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;"><h3>No matching demo specialists found</h3><p>Try adjusting your search or speciality filter.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(s => {
+          const days = Object.keys(s.availability);
+          const firstDay = days[0];
+          return `
+            <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+                <img src="${s.img}" alt="${s.name}" style="width:96px; height:96px; border-radius:16px; object-fit:cover; flex-shrink:0;" loading="lazy" />
+                <div>
+                  <span class="eyebrow demo" style="font-size:0.7rem; margin-bottom:6px;">Fictional Demo Profile</span>
+                  <h3 style="font-size:1.22rem;">${s.name}</h3>
+                  <p style="color:var(--royal); font-weight:600; font-size:0.88rem;">${s.specialization}</p>
+                  <p style="font-size:0.82rem; color:var(--text-muted);">${s.experience} • ${s.schedule}</p>
+                </div>
+              </div>
+              <p style="font-size:0.9rem;">${s.bio}</p>
+
+              <!-- Interactive Doctor Availability Demo -->
+              <div style="background:var(--bg-soft); padding:14px; border-radius:12px; border:1px solid var(--border);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <strong style="font-size:0.84rem; color:var(--navy);">Demo Availability Preview:</strong>
+                  <select class="form-control avail-day-select" data-doc="${s.id}" style="padding:5px 10px; font-size:0.82rem;">
+                    ${days.map(d => `<option value="${d}">${d}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="slot-grid" id="slots-${s.id}">
+                  ${s.availability[firstDay].map(slot => `<a href="appointments.html?doctor=${s.id}&time=${encodeURIComponent(slot)}" class="slot-chip">${slot}</a>`).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:auto;">
+                <a href="doctor-profile.html?id=${s.id}" class="btn btn-outline btn-sm">Full Profile</a>
+                <a href="appointments.html?doctor=${s.id}" class="btn btn-primary btn-sm">Request Consultation</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".avail-day-select").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const doc = D.specialists.find(x => x.id === sel.dataset.doc);
+            const slots = doc.availability[sel.value] || [];
+            document.getElementById(`slots-${doc.id}`).innerHTML = slots.map(slot =>
+              `<a href="appointments.html?doctor=${doc.id}&time=${encodeURIComponent(slot)}" class="slot-chip">${slot}</a>`
+            ).join("");
+          });
+        });
+      }
+
+      search.addEventListener("input", render);
+      catSel.addEventListener("change", render);
+      render();
+    });
+  </script>
+</body>
+</html>

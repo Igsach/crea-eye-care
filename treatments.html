@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eye Treatments | Crea Eye Care (Demo)</title>
+  <meta name="description" content="Browse all 8 eye treatments and consultations at Crea Eye Care (Demo)." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Eye Treatments</span></div>
+        <h1>Eye Treatments & Sub-Speciality Services</h1>
+        <p>Filter our 8 clinical ophthalmology services to inspect examination processes, diagnostic technologies, preparation notes, and FAQs.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="treatmentFilters">
+            <button class="filter-btn active" data-cat="all">All Services (8)</button>
+            <button class="filter-btn" data-cat="surgical">Cataract & Cornea</button>
+            <button class="filter-btn" data-cat="refractive">LASIK Consultation</button>
+            <button class="filter-btn" data-cat="medical">Retina & Glaucoma</button>
+            <button class="filter-btn" data-cat="paediatric">Paediatric Vision</button>
+            <button class="filter-btn" data-cat="preventive">Checkups & Exams</button>
+          </div>
+        </div>
+        <div class="grid-3" id="treatmentsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("treatmentsGrid");
+      const btns = document.querySelectorAll("#treatmentFilters .filter-btn");
+
+      function render(cat) {
+        const list = window.CREA_EYE_DATA.treatments.filter(t => cat === "all" || t.category === cat);
+        grid.innerHTML = list.map(t => `
+          <div class="card card-media">
+            <div class="card-media-img"><img src="${t.img}" alt="${t.name}" loading="lazy" /></div>
+            <div class="card-media-body">
+              <span class="eyebrow teal" style="width:fit-content; font-size:0.72rem;">${t.icon} Ophthalmology Service</span>
+              <h3>${t.name}</h3>
+              <p style="margin-bottom:16px;">${t.short}</p>
+              <div style="display:flex; gap:8px; margin-top:auto;">
+                <a href="treatments/${t.id}.html" class="btn btn-primary btn-sm">Service Details</a>
+                <a href="appointments.html?service=${t.id}" class="btn btn-outline btn-sm">Book Visit</a>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      btns.forEach(b => b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.cat);
+      }));
+      render("all");
+    });
+  </script>
+</body>
+</html>
